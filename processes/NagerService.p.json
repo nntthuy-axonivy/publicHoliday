@@ -1,0 +1,73 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/process/13.1.2/process.json",
+  "id" : "19A56D1376ECABD4",
+  "kind" : "CALLABLE_SUB",
+  "config" : {
+    "data" : "publicholiday.NagerServiceData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "CallSubStart",
+      "name" : "call(UserRequestData)",
+      "config" : {
+        "signature" : "call",
+        "input" : {
+          "params" : [
+            { "name" : "userRequest", "type" : "publicholiday.UserRequest.UserRequestData", "desc" : "" }
+          ],
+          "map" : {
+            "out.request" : "param.userRequest"
+          }
+        },
+        "result" : {
+          "params" : [
+            { "name" : "userRequest", "type" : "publicholiday.UserRequest.UserRequestData", "desc" : "" }
+          ],
+          "map" : {
+            "result.userRequest" : "in.request"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "CallSubEnd",
+      "visual" : {
+        "at" : { "x" : 352, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "RestClientCall",
+      "config" : {
+        "target" : {
+          "clientId" : "033dd0d6-d031-41ea-b5e7-137c2c99d66b",
+          "path" : "/{year}/{country}",
+          "templateParams" : {
+            "year" : "in.request.request.year",
+            "country" : "in.request.request.country"
+          }
+        },
+        "response" : {
+          "entity" : {
+            "type" : "com.fasterxml.jackson.databind.JsonNode",
+            "map" : {
+              "out.response" : "in.response"
+            },
+            "code" : "ivy.log.warn(\"no ne \" + in.response);"
+          },
+          "statusError" : ">> Ignore error"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f4", "to" : "f1", "color" : "default" }
+      ]
+    } ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/data-class/13.1.0/data-class.json",
+  "simpleName" : "NagerServiceData",
+  "namespace" : "publicholiday",
+  "isBusinessCaseData" : false,
+  "fields" : [ {
+    "name" : "request",
+    "type" : "publicholiday.UserRequest.UserRequestData",
+    "modifiers" : [ "PERSISTENT" ]
+  }, {
+    "name" : "response",
+    "type" : "List<bean.Response>"
+  } ]
+}

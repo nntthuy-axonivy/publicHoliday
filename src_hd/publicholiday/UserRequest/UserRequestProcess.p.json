@@ -1,0 +1,154 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/process/13.1.2/process.json",
+  "id" : "19A5699C283F622E",
+  "kind" : "HTML_DIALOG",
+  "config" : {
+    "data" : "publicholiday.UserRequest.UserRequestData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "HtmlDialogStart",
+      "name" : "start()",
+      "config" : {
+        "signature" : "start",
+        "result" : {
+          "params" : [
+            { "name" : "country", "type" : "String", "desc" : "" },
+            { "name" : "year", "type" : "Integer", "desc" : "" }
+          ],
+          "map" : {
+            "result.country" : "in.request.country",
+            "result.year" : "in.request.year"
+          }
+        },
+        "guid" : "19A5699C2846A123"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f1" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 224, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "HtmlDialogEventStart",
+      "name" : "close",
+      "config" : {
+        "guid" : "19A5699C28586858"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 160 }
+      },
+      "connect" : [
+        { "id" : "f5", "to" : "f4" }
+      ]
+    }, {
+      "id" : "f4",
+      "type" : "HtmlDialogExit",
+      "visual" : {
+        "at" : { "x" : 224, "y" : 160 }
+      }
+    }, {
+      "id" : "f6",
+      "type" : "HtmlDialogEventStart",
+      "name" : "save",
+      "config" : {
+        "guid" : "19A56B8EF9E571F7"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 248 }
+      },
+      "connect" : [
+        { "id" : "f8", "to" : "f9" }
+      ]
+    }, {
+      "id" : "f9",
+      "type" : "Script",
+      "name" : "Save",
+      "config" : {
+        "output" : {
+          "code" : [
+            "import service.PublicHolidayService;",
+            "import bean.PublicHolidayBean;",
+            "ivy.repo.save(in.request);",
+            "",
+            "PublicHolidayService.getInstance().getClientSecret();"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 224, "y" : 248 }
+      },
+      "connect" : [
+        { "id" : "f14", "to" : "f22" }
+      ]
+    }, {
+      "id" : "f11",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "ivy.log.info(\"country {0}\", in.request.country);",
+            "ivy.log.info(\"year {0}\", in.request.year);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 720, "y" : 248 }
+      },
+      "connect" : [
+        { "id" : "f21", "to" : "f20" }
+      ]
+    }, {
+      "id" : "f13",
+      "type" : "SubProcessCall",
+      "config" : {
+        "processCall" : "NagerService:call(publicholiday.UserRequest.UserRequestData)",
+        "call" : {
+          "map" : {
+            "param.userRequest" : "in"
+          }
+        },
+        "output" : {
+          "map" : {
+            "out" : "result.userRequest"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 544, "y" : 248 }
+      },
+      "connect" : [
+        { "id" : "f19", "to" : "f11", "color" : "default" }
+      ]
+    }, {
+      "id" : "f20",
+      "type" : "HtmlDialogEnd",
+      "visual" : {
+        "at" : { "x" : 832, "y" : 208 }
+      }
+    }, {
+      "id" : "f22",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : [
+            "ivy.log.info(\"country {0}\", in.request.country);",
+            "ivy.log.info(\"year {0}\", in.request.year);"
+          ]
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 384, "y" : 256 }
+      },
+      "connect" : [
+        { "id" : "f23", "to" : "f13", "color" : "default" }
+      ]
+    } ]
+}

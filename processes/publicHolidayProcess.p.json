@@ -1,0 +1,96 @@
+{
+  "$schema" : "https://json-schema.axonivy.com/process/13.1.2/process.json",
+  "id" : "19A5698712884C11",
+  "config" : {
+    "data" : "publicholiday.RequestData"
+  },
+  "elements" : [ {
+      "id" : "f0",
+      "type" : "RequestStart",
+      "name" : "start",
+      "config" : {
+        "signature" : "start"
+      },
+      "visual" : {
+        "at" : { "x" : 96, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f2", "to" : "f3" }
+      ]
+    }, {
+      "id" : "f1",
+      "type" : "TaskEnd",
+      "visual" : {
+        "at" : { "x" : 960, "y" : 64 }
+      }
+    }, {
+      "id" : "f3",
+      "type" : "DialogCall",
+      "name" : "User request",
+      "config" : {
+        "dialog" : "publicholiday.UserRequest:start()",
+        "output" : {
+          "map" : {
+            "out" : "in",
+            "out.country" : "result.country",
+            "out.year" : "result.year"
+          }
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 232, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f13", "to" : "f8" }
+      ]
+    }, {
+      "id" : "f8",
+      "type" : "RestClientCall",
+      "config" : {
+        "target" : {
+          "clientId" : "033dd0d6-d031-41ea-b5e7-137c2c99d66b",
+          "path" : "/{year}/{country}",
+          "templateParams" : {
+            "year" : "in.year",
+            "country" : "in.country"
+          }
+        },
+        "response" : {
+          "statusError" : ">> Ignore error"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 424, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f10", "to" : "f14", "color" : "default" }
+      ]
+    }, {
+      "id" : "f11",
+      "type" : "DialogCall",
+      "name" : "Holiday Response",
+      "config" : {
+        "dialog" : "publicholiday.HolidayResponse:start(publicholiday.RequestData)"
+      },
+      "visual" : {
+        "at" : { "x" : 840, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f12", "to" : "f1", "color" : "default" }
+      ]
+    }, {
+      "id" : "f14",
+      "type" : "Script",
+      "config" : {
+        "output" : {
+          "code" : "ivy.log.fatal(in.response);"
+        }
+      },
+      "visual" : {
+        "at" : { "x" : 632, "y" : 64 }
+      },
+      "connect" : [
+        { "id" : "f15", "to" : "f11", "color" : "default" }
+      ]
+    } ]
+}

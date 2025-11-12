@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://json-schema.axonivy.com/app/13.1.0/rest-clients.json
+RestClients:
+  Nager REST Service:
+    UUID: 033dd0d6-d031-41ea-b5e7-137c2c99d66b
+    Url: https://date.nager.at/api/v3/PublicHolidays/
+    Features:
+    - ch.ivyteam.ivy.rest.client.mapper.JsonFeature
